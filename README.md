@@ -1,16 +1,19 @@
-# To-Do List App V2
+# To-Do List 
 
-A simple to-do list app built in python
+A simple CLI to-do list app built in Python with all the essential features
 
 ## Features 
-- Simple and Easy to use
+- Simple and Intuitive Interface 
 - Clear all tasks at once
 - CLI based
-- List Completed Tasks
+- See list of Completed Tasks
 
-## What's New ?
-- Completed Tasks are added to a seperated List.
-- User can now see the list of completed tasks.
+## Current Version : v3.0
+
+### What's New ?
+- Added error handling for invalid input command.
+- Added exception handling for removing/completing non-existent tasks.
+- Tasks will be listed with their serial numbers.
 
 ## Preview
 <img alt="image" src="screenshot_20261026_174149.png" />
