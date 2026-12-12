@@ -1,10 +1,10 @@
-# A CLI Based Simple To-Do List app
+# A CLI Based Simple To-Do List Program
 
 tasks = [] # stores the tasks
 completed_tasks = [] # stores the completed tasks
 
 def list_features(): # Will list out all the features
-    print('''Press appropriate number to perform an action.
+    print('''Press appropriate number to perform an action:
 1 : Add a New Task
 2 : Mark a Task Done
 3 : Remove a Task
@@ -20,12 +20,18 @@ def add_task() : # Adds a New task
     
 def complete_task() : # Completes a task
     complete = input("Enter the Task Name.\n")
+    if complete not in tasks :
+        print("Task not found.\n")
+        return None
     completed_tasks.append(complete)
     tasks.remove(complete.capitalize())
     print("Task Completed Successfully!\n")
 
 def remove_task() : # Removes a task
     delete = input("Enter the Task Name.\n")
+    if delete not in tasks :
+        print("Task not found.\n")
+        return None
     tasks.remove(delete.capitalize())
     print("Task Removed.\n")
 
@@ -34,8 +40,8 @@ def list_tasks() : # Lists all the tasks
         print("The Task List is Empty.\n")
     else :
         print("Tasks List:") 
-        for i in tasks :
-            print("-",i)
+        for i, j in enumerate(tasks) :
+            print(f"{i+1}. {j}")
         print()
 
 def list_completed_tasks() : # lists completed tasks
@@ -55,21 +61,25 @@ def clear_tasks() : # Clear all the tasks
 list_features()
 
 while True : # Will take commands and perform actions
-    command = int(input())
-    if command == 1 :
-        add_task()
-    elif command == 2 :
-        complete_task()
-    elif command == 3 :
-        remove_task()
-    elif command == 4 :
-        list_tasks()
-    elif command == 6 :
-        clear_tasks()
-    elif command == 5 :
-        list_completed_tasks()
-    elif command == 7 :
-        print("Exiting the program...")
-        break
-    else :
-        list_features()
+    try :
+        command = int(input())
+        if command == 1 :
+            add_task()
+        elif command == 2 :
+            complete_task()
+        elif command == 3 :
+            remove_task()
+        elif command == 4 :
+            list_tasks()
+        elif command == 6 :
+            clear_tasks()
+        elif command == 5 :
+            list_completed_tasks()
+        elif command == 7 :
+            print("Exiting the program...")
+            break
+        else :
+            list_features()
+
+    except ValueError : # Error Handling for Wrong Input
+        print("User must enter a number only.\nEnter 0 for the menu\n")
