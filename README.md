@@ -1,15 +1,16 @@
 # To-Do List 
 
-A simple CLI to-do list app built in Python with all the essential features
+A simple to-do list program built in Python with all the essential features
 
 ## Features 
-- Simple and Intuitive Interface 
+- Very Simple and Intuitive Interface 
 - Clear all tasks at once
 - CLI based
+- Can Handle Invalid Inputs
 - See list of Completed Tasks
 
 ## Current Version : v3.0
-
+### Dependencies - Python 3.0+
 ### What's New ?
 - Added error handling for invalid input command.
 - Added exception handling for removing/completing non-existent tasks.
